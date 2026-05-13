@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Klasifikasi Hewan - Leveling</title>
+    <style>
+        :root { --sehat: #2ecc71; --bahaya: #e74c3c; --utama: #3498db; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f3f5; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        #game-box { background: white; width: 90%; max-width: 500px; border-radius: 20px; padding: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center; }
+        .level-info { font-weight: bold; color: var(--utama); font-size: 1.2rem; margin-bottom: 10px; }
+        .progress-container { background: #eee; border-radius: 10px; height: 10px; margin-bottom: 20px; overflow: hidden; }
+        #progress-bar { background: var(--sehat); width: 10%; height: 100%; transition: 0.3s; }
+        
+        .question-card { background: #f9f9f9; border: 2px solid #ddd; border-radius: 15px; padding: 20px; margin-bottom: 20px; }
+        .animal-name { font-size: 2rem; margin: 10px 0; display: block; }
+        
+        .options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .opt-btn { padding: 15px; border: none; border-radius: 10px; background: #ecf0f1; cursor: pointer; font-size: 1rem; font-weight: bold; transition: 0.2s; }
+        .opt-btn:hover { background: #dfe6e9; }
+        
+        #message { margin-top: 15px; font-weight: bold; min-height: 20px; }
+    </style>
+</head>
+<body>
+
+<div id="game-box">
+    <div class="level-info">Level <span id="lvl-num">1</span> / 10</div>
+    <div class="progress-container"><div id="progress-bar"></div></div>
+    
+    <div class="question-card">
+        <span style="font-size: 1rem; color: #7f8c8d;">Apa jenis makanan hewan ini?</span>
+        <span id="animal-display" class="animal-name">...</span>
+    </div>
+
+    <div class="options">
+        <button class="opt-btn" onclick="check('Herbivora')">🌿 Herbivora (Tumbuhan)</button>
+        <button class="opt-btn" onclick="check('Karnivora')">🥩 Karnivora (Daging)</button>
+        <button class="opt-btn" onclick="check('Omnivora')">🍕 Omnivora (Segalanya)</button>
+    </div>
+
+    <div id="message"></div>
+</div>
+
+<script>
+    const database = [
+        { n: "Kelinci", t: "Herbivora" }, { n: "Singa", t: "Karnivora" },
+        { n: "Ayam", t: "Omnivora" }, { n: "Gajah", t: "Herbivora" },
+        { n: "Hiu", t: "Karnivora" }, { n: "Monyet", t: "Omnivora" },
+        { n: "Zebra", t: "Herbivora" }, { n: "Serigala", t: "Karnivora" },
+        { n: "Beruang", t: "Omnivora" }, { n: "Jerapah", t: "Herbivora" }
+    ];
+
+    let currentLevel = 1;
+    let score = 0;
+
+    function loadLevel() {
+        if (currentLevel > 10) {
+            showWinScreen();
+            return;
+        }
+        
+        document.getElementById('lvl-num').innerText = currentLevel;
+        document.getElementById('progress-bar').style.width = (currentLevel * 10) + "%";
+        document.getElementById('animal-display').innerText = database[currentLevel-1].n;
+        document.getElementById('message').innerText = "";
+    }
+
+    function check(choice) {
+        const correct = database[currentLevel-1].t;
+        const msg = document.getElementById('message');
+        
+        if (choice === correct) {
+            msg.innerText = "Benar! Hebat! ✨";
+            msg.style.color = "#2ecc71";
+            currentLevel++;
+            setTimeout(loadLevel, 1000);
+        } else {
+            msg.innerText = "Kurang tepat, coba ingat lagi ya! ❌";
+            msg.style.color = "#e74c3c";
+        }
+    }
+
+    function showWinScreen() {
+        document.getElementById('game-box').innerHTML = `
+            <h1 style="color:#2ecc71">Selamat Reihan! 🎉</h1>
+            <p>Kamu sudah menyelesaikan 10 Level</p>
+            <p>Kamu sekarang adalah Ahli Fauna!</p>
+            <button onclick="location.reload()" style="padding:10px 20px; border-radius:10px; border:none; background:#3498db; color:white; cursor:pointer">Main Lagi</button>
+        `;
+    }
+
+    // Start Game
+    loadLevel();
+</script>
+
+</body>
+</html>
